@@ -3,7 +3,10 @@ const formDiv = document.querySelector(".form")
 const form = document.querySelector("form")
 const closeBtn = document.querySelector('#close')
 const productDiv = document.querySelector('.products')
-const productsArr = [];
+
+const productsArr = JSON.parse(localStorage.getItem("products"))||[]//returns an array
+
+
 let updateIndex = null;
 let ui = ()=>{
   productDiv.innerHTML=""
@@ -30,7 +33,7 @@ let ui = ()=>{
   });
  
 };
-
+ui();
 createBtn.addEventListener("click",()=>{
    formDiv.style.display="flex";
 })
@@ -63,8 +66,11 @@ form.addEventListener("submit",(event)=>{
   if(updateIndex!==null){ //IMP
 productsArr[updateIndex]=obj
 updateIndex=null;
+localStorage.setItem("products",JSON.stringify(productsArr));
   }
-  else{productsArr.push(obj);}
+  else{productsArr.push(obj);
+    localStorage.setItem("products",JSON.stringify(productsArr));
+  }
   
   ui();
   
@@ -87,5 +93,6 @@ const updateProduct = (name)=>{  //is there are same name then actually in indus
 
 const deleteProduct = (index) => {
   productsArr.splice(index,1);
+  localStorage.setItem('products',JSON.stringify(productsArr))
   ui();
 }
